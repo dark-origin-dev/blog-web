@@ -1,69 +1,96 @@
-# React + TypeScript + Vite
+# React Blog Management Dashboard
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A responsive and feature-rich blog management dashboard built with React, TypeScript, and Material-UI v5. This project provides a complete front-end solution for CRUD (Create, Read, Update, Delete) operations on blog posts, with all data managed in the browser's `localStorage`.
 
-Currently, two official plugins are available:
+## ✨ Features
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+-   **Full CRUD Functionality**: Create, read, update, and delete blog posts through an intuitive UI.
+-   **Clean Architecture**: Business logic is separated into a dedicated `BlogService` for easy maintenance and scalability.
+-   **Responsive Design**: The layout is fully responsive and works seamlessly on desktop, tablet, and mobile devices.
+-   **Rich Data Table**:
+    -   **Search**: Filter posts instantly by title or author.
+    -   **Sorting**: Sort posts by title or creation date.
+    -   **Pagination**: Efficiently navigate through a large number of posts.
+-   **Intuitive Navigation**: Click on any table row to navigate to the detailed post view page.
+-   **Advanced Theme Toggle**: Switch between **Light**, **Dark**, and **System** themes using Material-UI's built-in `useColorScheme`.
+-   **Data Persistence**: All blog data is saved in `localStorage`, so your posts persist across browser refreshes.
+-   **Type-Safe**: Built with TypeScript for a robust and error-free development experience.
 
-## Expanding the ESLint configuration
+## 🛠️ Tech Stack
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+-   **Framework**: React 19
+-   **Build Tool**: Vite
+-   **Language**: TypeScript
+-   **UI Library**: Material-UI v7
+-   **Routing**: React Router v7
+-   **Package Manager**: pnpm
 
-```js
-export default tseslint.config([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+## 📋 Prerequisites
 
-      // Remove tseslint.configs.recommended and replace with this
-      ...tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      ...tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      ...tseslint.configs.stylisticTypeChecked,
+Before you begin, ensure you have the following installed on your system:
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+-   [Node.js](https://nodejs.org/) (v18.x or later is recommended)
+-   [pnpm](https://pnpm.io/installation)
+
+If you don't have pnpm installed, you can install it globally via npm:
+```sh
+npm install -g pnpm
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+## 🚀 Getting Started
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+Follow these steps to get the project up and running on your local machine.
 
-export default tseslint.config([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+### 1. Install Dependencies
+
+Use `pnpm` to install all the required packages. `pnpm` is highly efficient as it creates a content-addressable store to save disk space and boost installation speed.
+
+```sh
+pnpm install
+```
+
+### 2. Run the Development Server
+
+Start the Vite development server. This command will launch the application in development mode with hot-reloading enabled.
+
+```sh
+pnpm dev
+```
+
+The application should now be running on **http://localhost:5173** (or the next available port).
+
+## 📦 Available Scripts
+
+This project comes with a few pre-configured scripts:
+
+-   `pnpm dev`: Runs the app in development mode.
+-   `pnpm build`: Bundles the app into static files for production. The output is placed in the `dist/` directory.
+-   `pnpm preview`: Serves the production build locally to preview it before deployment.
+-   `pnpm lint`: Runs ESLint to check for code quality and style issues.
+
+## 📁 Project Structure
+
+Here is a brief overview of the key files and directories in this project:
+
+```
+/
+├── public/
+│   └── vite.svg
+├── src/
+│   ├── components/
+│   │   ├── DeleteConfirmation.tsx
+│   │   ├── PostForm.tsx
+│   │   └── ThemeToggleButton.tsx
+│   ├── pages/            # Page-level components
+│   │   ├── DashboardPage.tsx
+│   │   └── PostViewPage.tsx
+│   ├── services/         # Business logic and data management
+│   │   └── BlogService.ts
+│   ├── App.tsx           # Main app component with routing and theme provider
+│   ├── main.tsx          # Application entry point
+│   ├── mockData.ts       # Initial seed data for the blog
+│   └── types.ts          # TypeScript type definitions
+├── package.json
+├── pnpm-lock.yaml
+└── pnpm-workspace.yaml
 ```
